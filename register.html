@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Register - Jellylet</title>
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="auth"><div class="auth-wrap">
+  <a class="auth-brand" href="index.html" aria-label="Jellylet home"><i class="jimg"></i><span>Jellylet</span></a>
+  <form class="panel" id="f" novalidate>
+    <h2>Join the fun!</h2>
+    <p class="sub">Pick a name and a password. No email needed.</p>
+    <label class="field">Username
+      <div class="control"><input id="u" name="username" maxlength="16" autocomplete="username" placeholder="JellyFan123"></div>
+      <div class="hint">Use 3-16 letters, numbers or underscores.</div>
+    </label>
+    <label class="field">Password
+      <div class="control"><input id="p" name="password" type="password" autocomplete="new-password" placeholder="At least 6 characters"><button class="eye" type="button" id="e1">Show</button></div>
+      <div class="hint">Passwords need at least 6 characters.</div>
+    </label>
+    <label class="field">Confirm password
+      <div class="control"><input id="c" name="confirm" type="password" autocomplete="new-password" placeholder="Type it again"></div>
+      <div class="hint">Passwords do not match.</div>
+    </label>
+    <button class="jelly" type="submit">Create account</button>
+    <p class="status" id="s" role="status"></p>
+    <p class="switch">Already have an account? <a href="login.html">Log in</a></p>
+  </form>
+  <a class="back" href="index.html">Back to home</a>
+</div></div>
+<script>
+const $ = id => document.getElementById(id);
+function mark(input, bad){ input.parentElement.classList.toggle("invalid", bad); return !bad; }
+function eye(btn, input){ btn.onclick = () => { const h = input.type === "password"; input.type = h ? "text" : "password"; btn.textContent = h ? "Hide" : "Show"; }; }
+eye($("e1"), $("p"));
+function enter(n){ try{ localStorage.setItem("jl_user", n); }catch(e){} setTimeout(()=>{ location.href = "Dashboard.html#" + encodeURIComponent(n); }, 700); }
+const nameOk = v => /^[A-Za-z0-9_]{3,16}$/.test(v);
+$("f").onsubmit = e => {
+  e.preventDefault();
+  const a = mark($("u"), !nameOk($("u").value.trim()));
+  const b = mark($("p"), $("p").value.length < 6);
+  const c = mark($("c"), $("c").value !== $("p").value || !$("c").value);
+  const s = $("s"); s.className = "status";
+  if (!(a && b && c)) { s.textContent = "Check the highlighted fields."; return; }
+  s.classList.add("ok"); s.textContent = "Account created! Welcome, " + $("u").value.trim() + "!";
+  enter($("u").value.trim());
+  // TODO: send username and password to your server here
+};
+</script>
+</body>
+</html>
