@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Market - Jellylet</title>
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Quicksand:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.market-page{position:relative;z-index:1;margin-left:220px;padding:104px 34px 130px;max-width:1500px}
+.market-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px;flex-wrap:wrap}
+.market-kicker{font-size:13px;letter-spacing:2px;text-transform:uppercase;opacity:.8;margin:0 0 7px}
+.market-title{font:400 clamp(34px,5vw,54px)/1 'Titan One',sans-serif;margin:0;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.market-desc{font-size:16px;line-height:1.5;margin:12px 0 0;max-width:650px}
+.wallet{display:flex;align-items:center;gap:12px;background:#242424;border:3px solid #fff;border-radius:15px;padding:12px 17px;box-shadow:0 5px 0 rgba(0,0,0,.35);min-width:175px}
+.wallet-icon{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#ffe45c;color:#8c6500;font-size:22px;border:2px solid #fff}
+.wallet small{display:block;font-size:12px;opacity:.75}.wallet b{font:400 22px 'Titan One',sans-serif;color:#ffe45c}
+.market-toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:24px 0 20px}
+.market-search{flex:1;min-width:190px;max-width:360px;padding:12px 15px;border:3px solid #fff;border-radius:11px;background:#fff;color:#24262b;font:700 15px Quicksand,sans-serif;outline:none}
+.market-search:focus{box-shadow:0 0 0 4px rgba(255,228,92,.55)}
+.market-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.market-tab{border:2px solid #fff;border-radius:10px;padding:10px 15px;background:#252525;color:#fff;font:800 14px Quicksand,sans-serif;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25);transition:.15s}
+.market-tab:hover{transform:translateY(-2px)}.market-tab.active{background:#ffe45c;color:#292929;border-color:#fff}
+.market-feature{display:grid;grid-template-columns:1.4fr .8fr;gap:18px;margin-bottom:24px}
+.feature-card{position:relative;overflow:hidden;min-height:190px;padding:24px;border:4px solid #fff;border-radius:18px;background:linear-gradient(120deg,#168f10,#32d62a);box-shadow:0 7px 0 rgba(0,0,0,.28)}
+.feature-card:after{content:"";position:absolute;width:230px;height:230px;border:28px solid rgba(255,255,255,.13);border-radius:50%;right:-48px;top:-75px}
+.feature-card h2{font:400 30px 'Titan One',sans-serif;margin:0 0 9px;position:relative;z-index:1}.feature-card p{font-size:15px;max-width:440px;line-height:1.5;margin:0;position:relative;z-index:1}
+.feature-stamp{position:absolute;right:24px;bottom:14px;font:400 72px 'Titan One',sans-serif;opacity:.22;transform:rotate(-12deg)}
+.feature-side{background:#272727;border:4px solid #fff;border-radius:18px;padding:22px;box-shadow:0 7px 0 rgba(0,0,0,.28);display:flex;flex-direction:column;justify-content:center}
+.feature-side small{opacity:.7;text-transform:uppercase;letter-spacing:1.5px;font-size:11px}.feature-side strong{font:400 24px 'Titan One',sans-serif;margin:7px 0}.feature-side p{font-size:14px;line-height:1.45;margin:0;opacity:.85}
+.market-section-title{font:400 25px 'Titan One',sans-serif;margin:25px 0 14px}
+.pack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pack-card{position:relative;overflow:hidden;background:#292929;border:4px solid #fff;border-radius:16px;box-shadow:0 6px 0 rgba(0,0,0,.3);color:#fff;min-width:0;transition:transform .18s,box-shadow .18s}
+.pack-card:hover{transform:translateY(-4px);box-shadow:0 10px 0 rgba(0,0,0,.28)}
+.pack-art{height:155px;display:grid;place-items:center;position:relative;overflow:hidden;border-bottom:4px solid #fff}
+.pack-art:before,.pack-art:after{content:"";position:absolute;border:13px solid rgba(255,255,255,.16);border-radius:22px;transform:rotate(25deg)}
+.pack-art:before{width:115px;height:115px;left:-35px;top:-55px}.pack-art:after{width:85px;height:85px;right:-24px;bottom:-42px}
+.pack-emoji{font-size:76px;filter:drop-shadow(0 7px 0 rgba(0,0,0,.2));z-index:1}
+.pack-tag{position:absolute;left:12px;top:12px;padding:5px 9px;border-radius:7px;background:rgba(0,0,0,.55);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.7px}
+.pack-info{padding:15px}.pack-info h3{font:400 21px 'Titan One',sans-serif;margin:0 0 6px}.pack-info p{font-size:13px;line-height:1.4;opacity:.75;margin:0 0 13px;min-height:36px}
+.pack-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.pack-price{font:400 19px 'Titan One',sans-serif;color:#ffe45c;white-space:nowrap}
+.pack-odds{font-size:11px;opacity:.7;text-align:right}
+.pack-buy{width:100%;border:0;border-radius:9px;background:#22c31a;color:#fff;padding:11px 12px;font:800 15px Quicksand,sans-serif;cursor:pointer;box-shadow:0 4px 0 #168f10;transition:.12s}
+.pack-buy:hover{filter:brightness(1.08);transform:translateY(-1px)}.pack-buy:active{transform:translateY(3px);box-shadow:0 1px 0 #168f10}
+.pack-buy:disabled{background:#666;box-shadow:0 4px 0 #444;cursor:not-allowed;filter:none;transform:none}
+.market-empty{display:none;background:#292929;border:3px dashed rgba(255,255,255,.55);border-radius:14px;padding:30px;text-align:center;font-size:16px}
+.collection-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 12px}
+.collection-bar h2{font:400 25px 'Titan One',sans-serif;margin:0}
+.collection-count{font-size:13px;background:#292929;border:2px solid #fff;border-radius:9px;padding:7px 11px}
+.collection-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.collection-item{background:#292929;border:3px solid #fff;border-radius:12px;padding:12px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.collection-item .ci-art{font-size:42px;display:block;margin-bottom:6px}.collection-item b{display:block;font-size:13px}.collection-item small{font-size:11px;opacity:.65}
+.collection-empty{background:#292929;border-radius:12px;padding:18px;text-align:center;font-size:14px;opacity:.8}
+.market-modal{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.78);display:grid;place-items:center;padding:18px}
+.market-modal[hidden]{display:none}.reveal-box{width:min(430px,100%);background:#292929;border:4px solid #fff;border-radius:20px;padding:25px;text-align:center;box-shadow:0 9px 0 rgba(0,0,0,.4);animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.reveal-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.7}.reveal-art{font-size:100px;margin:12px 0;filter:drop-shadow(0 8px 0 rgba(0,0,0,.25))}.reveal-box h2{font:400 29px 'Titan One',sans-serif;margin:0 0 7px}.reveal-box p{font-size:14px;opacity:.8}.reveal-rarity{display:inline-block;padding:6px 12px;border-radius:8px;background:#ffe45c;color:#272727;font-size:12px;font-weight:800;margin:6px 0 17px}
+.reveal-close{display:block;width:100%;padding:12px;border:0;border-radius:9px;background:#22c31a;color:#fff;font:800 15px Quicksand,sans-serif;cursor:pointer;box-shadow:0 4px 0 #168f10}
+.market-toast{position:fixed;left:50%;bottom:115px;z-index:50;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#242424;border:3px solid #fff;border-radius:12px;padding:12px 18px;font-size:14px;box-shadow:0 5px 0 rgba(0,0,0,.3);transition:.2s}
+.market-toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1000px){.pack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-feature{grid-template-columns:1fr}}
+@media(max-width:760px){.market-page{margin-left:0;padding:138px 16px 130px}.market-head{align-items:flex-start}.wallet{width:100%}.pack-grid{grid-template-columns:1fr}.pack-art{height:140px}.market-toolbar{align-items:stretch}.market-search{max-width:none;width:100%}.market-tabs{width:100%}.market-tab{flex:1}}
+</style>
+</head>
+<body>
+<aside class="side">
+  <a class="slogo" href="index.html"><i class="jimg"></i><span>Jellylet</span></a>
+  <nav>
+    <a href="Dashboard.html"><span>▦</span> Stats</a>
+    <a href="Dashboard.html"><span>🏆</span> Leaderboard</a>
+    <a href="#" data-soon="Chat"><span>▤</span> Chat</a>
+    <a href="#" data-soon="Clans"><span>⚔</span> Clans</a>
+    <a class="on" href="Market.html"><span>🛍</span> Market</a>
+    <a href="#" data-soon="Jellies"><span>▣</span> Jellies</a>
+    <a href="#" data-soon="Inventory"><span>▣</span> Inventory</a>
+    <a href="#" data-soon="Bazaar"><span>⚒</span> Bazaar</a>
+    <a href="#" data-soon="News"><span>▤</span> News</a>
+    <a href="#" data-soon="Credits"><span>♥</span> Credits</a>
+    <a href="#" data-soon="Settings"><span>⚙</span> Settings</a>
+  </nav>
+</aside>
+<div class="top">
+  <button class="ib" id="homeBtn" aria-label="Back to dashboard">⌂</button>
+  <div class="um"><button class="ub" id="userBtn" aria-expanded="false"><i class="jimg"></i><span id="username">Player</span> ▾</button>
+    <div class="menu" id="userMenu" hidden><a href="login.html" id="logout">Log out</a></div>
+  </div>
+</div>
+
+<main class="market-page">
+  <header class="market-head">
+    <div><p class="market-kicker">Jellylet • Spend your tokens</p><h1 class="market-title">The Market</h1><p class="market-desc">Find your next favorite Blook. Pick a pack, test your luck, and grow your collection.</p></div>
+    <div class="wallet"><span class="wallet-icon">✦</span><div><small>Your balance</small><b id="balance">0</b></div></div>
+  </header>
+
+  <section class="market-feature">
+    <div class="feature-card"><h2>Find something rare.</h2><p>Every pack has its own collection of Blooks and rarity chances. Open packs to discover new favorites.</p><span class="feature-stamp">★</span></div>
+    <div class="feature-side"><small>Market tip</small><strong>Collect them all!</strong><p>Your collection is saved on this device and stays there when you leave the market.</p></div>
+  </section>
+
+  <div class="market-toolbar">
+    <input class="market-search" id="search" type="search" placeholder="Search packs..." aria-label="Search packs">
+    <div class="market-tabs" role="group" aria-label="Filter packs">
+      <button class="market-tab active" data-filter="all">All packs</button>
+      <button class="market-tab" data-filter="starter">Starter</button>
+      <button class="market-tab" data-filter="nature">Nature</button>
+      <button class="market-tab" data-filter="fantasy">Fantasy</button>
+      <button class="market-tab" data-filter="food">Food</button>
+    </div>
+  </div>
+
+  <h2 class="market-section-title">Available packs</h2>
+  <section class="pack-grid" id="packs" aria-live="polite"></section>
+  <div class="market-empty" id="noPacks">No packs match your search. Try another name or category.</div>
+
+  <section>
+    <div class="collection-bar"><h2>Your collection</h2><span class="collection-count" id="collectionCount">0 Blooks</span></div>
+    <div class="collection-grid" id="collection"></div>
+  </section>
+</main>
+
+<div class="market-modal" id="revealModal" hidden role="dialog" aria-modal="true" aria-labelledby="revealName">
+  <div class="reveal-box"><div class="reveal-label">You unlocked a new Blook!</div><div class="reveal-art" id="revealArt">🐻</div><h2 id="revealName">Forest Bear</h2><p id="revealPack">From the Forest Pack</p><span class="reveal-rarity" id="revealRarity">Rare</span><button class="reveal-close" id="revealClose">Awesome!</button></div>
+</div>
+<div class="market-toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const validName = value => /^[A-Za-z0-9_]{3,16}$/.test(value);
+  let username = "Player";
+  try { username = localStorage.getItem("jl_user") || username; } catch(e) {}
+  try { const hash = decodeURIComponent(location.hash.slice(1)); if(validName(hash)) username = hash; } catch(e) {}
+  const dataKey = "jl_data_" + username;
+  const inventoryKey = "jl_inventory_" + username;
+  let player = {tokens:0,last:0};
+  let inventory = [];
+  try { player = Object.assign(player, JSON.parse(localStorage.getItem(dataKey) || "{}")); } catch(e) {}
+  try { inventory = JSON.parse(localStorage.getItem(inventoryKey) || "[]"); if(!Array.isArray(inventory)) inventory=[]; } catch(e) {}
+  $("username").textContent = username;
+  const packs = [
+    {id:"starter",name:"Starter Pack",category:"starter",price:50,emoji:"🎁",color:"linear-gradient(135deg,#22c31a,#8ce65b)",tag:"Great for beginners",desc:"A little bit of everything to start your collection.",items:[["Green Jelly","🟢","Common",55],["Happy Chick","🐥","Common",27],["Blue Buddy","🔵","Uncommon",13],["Golden Star","⭐","Rare",5]]},
+    {id:"forest",name:"Forest Pack",category:"nature",price:120,emoji:"🌳",color:"linear-gradient(135deg,#126b32,#55c878)",tag:"Nature",desc:"Meet the creatures hiding deep in the forest.",items:[["Forest Frog","🐸","Common",48],["Little Fox","🦊","Common",27],["Forest Bear","🐻","Uncommon",17],["Golden Owl","🦉","Rare",7],["Spirit Deer","🦌","Legendary",1]]},
+    {id:"ocean",name:"Ocean Pack",category:"nature",price:160,emoji:"🌊",color:"linear-gradient(135deg,#087da8,#51d5e8)",tag:"Nature",desc:"Dive in and discover the creatures of the deep blue.",items:[["Tiny Fish","🐠","Common",48],["Sea Turtle","🐢","Common",27],["Dolphin","🐬","Uncommon",17],["Shark","🦈","Rare",7],["Pearl Whale","🐳","Legendary",1]]},
+    {id:"dessert",name:"Dessert Pack",category:"food",price:180,emoji:"🍰",color:"linear-gradient(135deg,#e66b9c,#ffca80)",tag:"Food",desc:"Sweet treats and sugary surprises in every pack.",items:[["Cupcake","🧁","Common",48],["Cookie","🍪","Common",27],["Donut","🍩","Uncommon",17],["Strawberry Cake","🍰","Rare",7],["Golden Macaron","🍬","Legendary",1]]},
+    {id:"space",name:"Space Pack",category:"fantasy",price:250,emoji:"🚀",color:"linear-gradient(135deg,#312b73,#9b65df)",tag:"Fantasy",desc:"Explore the galaxy and collect cosmic companions.",items:[["Moon Buddy","🌙","Common",48],["Little Alien","👽","Common",27],["Rocket Bot","🤖","Uncommon",17],["Cosmic Cat","🐱","Rare",7],["Galaxy Dragon","🐉","Legendary",1]]},
+    {id:"mythical",name:"Mythical Pack",category:"fantasy",price:400,emoji:"🐉",color:"linear-gradient(135deg,#8d3b9c,#f08bce)",tag:"Premium",desc:"A powerful pack filled with magical creatures.",items:[["Baby Griffin","🦅","Common",48],["Magic Slime","🫧","Common",27],["Phoenix","🔥","Uncommon",17],["Crystal Unicorn","🦄","Rare",7],["Ancient Dragon","🐲","Legendary",1]]}
+  ];
+  let filter = "all";
+  let toastTimer;
+  function save(){ try{localStorage.setItem(dataKey,JSON.stringify(player));localStorage.setItem(inventoryKey,JSON.stringify(inventory));}catch(e){} }
+  function notify(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2300);}
+  function renderBalance(){$("balance").textContent=(Number(player.tokens)||0).toLocaleString();}
+  function renderPacks(){
+    const term=$("search").value.trim().toLowerCase();
+    const visible=packs.filter(pack=>(filter==="all"||pack.category===filter)&&(pack.name.toLowerCase().includes(term)||pack.desc.toLowerCase().includes(term)));
+    $("packs").textContent="";
+    visible.forEach(pack=>{
+      const card=document.createElement("article");card.className="pack-card";
+      const art=document.createElement("div");art.className="pack-art";art.style.background=pack.color;
+      const tag=document.createElement("span");tag.className="pack-tag";tag.textContent=pack.tag;
+      const emoji=document.createElement("span");emoji.className="pack-emoji";emoji.textContent=pack.emoji;art.append(tag,emoji);
+      const info=document.createElement("div");info.className="pack-info";
+      const title=document.createElement("h3");title.textContent=pack.name;
+      const desc=document.createElement("p");desc.textContent=pack.desc;
+      const meta=document.createElement("div");meta.className="pack-meta";
+      const price=document.createElement("span");price.className="pack-price";price.textContent="✦ "+pack.price.toLocaleString();
+      const odds=document.createElement("span");odds.className="pack-odds";odds.textContent="5 Blooks • up to Legendary";
+      meta.append(price,odds);
+      const buy=document.createElement("button");buy.className="pack-buy";buy.textContent="Open pack";
+      buy.disabled=Number(player.tokens)<pack.price;buy.onclick=()=>openPack(pack);
+      info.append(title,desc,meta,buy);card.append(art,info);$("packs").appendChild(card);
+    });
+    $("noPacks").style.display=visible.length?"none":"block";
+  }
+  function renderCollection(){
+    const box=$("collection");box.textContent="";
+    $("collectionCount").textContent=inventory.length+" "+(inventory.length===1?"Blook":"Blooks");
+    if(!inventory.length){const empty=document.createElement("div");empty.className="collection-empty";empty.textContent="Your collection is empty. Open a pack to unlock your first Blook!";box.appendChild(empty);return;}
+    const counts={};inventory.forEach(item=>{counts[item.name]=(counts[item.name]||0)+1;});
+    Object.keys(counts).sort().forEach(name=>{
+      const item=inventory.find(x=>x.name===name),card=document.createElement("div");card.className="collection-item";
+      const art=document.createElement("span");art.className="ci-art";art.textContent=item.emoji;
+      const title=document.createElement("b");title.textContent=name;
+      const rarity=document.createElement("small");rarity.textContent=item.rarity+" • ×"+counts[name];
+      card.append(art,title,rarity);box.appendChild(card);
+    });
+  }
+  function openPack(pack){
+    if(Number(player.tokens)<pack.price){notify("You need "+(pack.price-Number(player.tokens))+" more tokens.");return;}
+    player.tokens=Number(player.tokens)-pack.price;
+    const roll=Math.random()*100;let total=0;let result=pack.items[0];
+    for(const item of pack.items){total+=item[3];if(roll<total){result=item;break;}}
+    const unlocked={name:result[0],emoji:result[1],rarity:result[2],pack:pack.name,at:Date.now()};
+    inventory.push(unlocked);save();renderBalance();renderPacks();renderCollection();
+    $("revealArt").textContent=unlocked.emoji;$("revealName").textContent=unlocked.name;$("revealPack").textContent="From the "+pack.name;$("revealRarity").textContent=unlocked.rarity;
+    $("revealModal").hidden=false;
+  }
+  $("search").addEventListener("input",renderPacks);
+  document.querySelectorAll(".market-tab").forEach(button=>button.addEventListener("click",()=>{
+    filter=button.dataset.filter;document.querySelectorAll(".market-tab").forEach(tab=>tab.classList.toggle("active",tab===button));renderPacks();
+  }));
+  $("revealClose").onclick=()=>$("revealModal").hidden=true;
+  $("revealModal").addEventListener("click",event=>{if(event.target===$("revealModal"))$("revealModal").hidden=true;});
+  $("homeBtn").onclick=()=>location.href="Dashboard.html";
+  $("userBtn").onclick=()=>{const menu=$("userMenu");menu.hidden=!menu.hidden;$("userBtn").setAttribute("aria-expanded",String(!menu.hidden));};
+  document.addEventListener("click",event=>{if(!event.target.closest(".um"))$("userMenu").hidden=true;});
+  $("logout").onclick=()=>{try{localStorage.removeItem("jl_user");}catch(e){}};
+  document.querySelectorAll("[data-soon]").forEach(link=>link.onclick=event=>{event.preventDefault();notify(link.dataset.soon+" is coming soon!");});
+  renderBalance();renderPacks();renderCollection();
+  window.addEventListener("storage",event=>{if(event.key===dataKey){try{player=Object.assign(player,JSON.parse(event.newValue||"{}"));}catch(e){}renderBalance();renderPacks();}});
+})();
+</script>
+</body>
+</html>
