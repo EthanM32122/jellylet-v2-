@@ -67,8 +67,8 @@
 <aside class="side">
   <a class="slogo" href="index.html"><i class="jimg"></i><span>Jellylet</span></a>
   <nav>
-    <a href="Dashboard.html"><span>▦</span> Stats</a>
-    <a href="Dashboard.html"><span>🏆</span> Leaderboard</a>
+    <a href="dashboard.html"><span>▦</span> Stats</a>
+    <a href="dashboard.html"><span>🏆</span> Leaderboard</a>
     <a href="#" data-soon="Chat"><span>▤</span> Chat</a>
     <a href="#" data-soon="Clans"><span>⚔</span> Clans</a>
     <a class="on" href="Market.html"><span>🛍</span> Market</a>
@@ -202,7 +202,7 @@
   }));
   $("revealClose").onclick=()=>$("revealModal").hidden=true;
   $("revealModal").addEventListener("click",event=>{if(event.target===$("revealModal"))$("revealModal").hidden=true;});
-  $("homeBtn").onclick=()=>location.href="Dashboard.html";
+  $("homeBtn").onclick=()=>location.href="dashboard.html";
   $("userBtn").onclick=()=>{const menu=$("userMenu");menu.hidden=!menu.hidden;$("userBtn").setAttribute("aria-expanded",String(!menu.hidden));};
   document.addEventListener("click",event=>{if(!event.target.closest(".um"))$("userMenu").hidden=true;});
   $("logout").onclick=()=>{try{localStorage.removeItem("jl_user");}catch(e){}};
